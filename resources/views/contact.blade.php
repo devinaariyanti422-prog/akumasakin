@@ -10,13 +10,13 @@
     @endphp
 
     {{-- ================= HEADER CONTACT (PERSIS PDF) ================= --}}
-    <section class="relative mx-auto max-w-5xl px-5 pt-12 pb-6 text-center sm:pt-16">
-        <span class="pointer-events-none absolute top-14 left-[14%] text-lg text-emerald">✦</span>
+    <section class="relative mx-auto max-w-5xl px-5 pt-10 pb-5 text-center sm:pt-16 sm:pb-6">
+        <span class="pointer-events-none absolute top-14 left-[14%] hidden text-lg text-emerald sm:inline">✦</span>
 
-        <h1 data-split-words data-hero-reveal class="font-serif text-4xl font-medium text-emerald sm:text-5xl">
+        <h1 data-split-words data-hero-reveal class="font-serif text-3xl font-medium text-emerald sm:text-5xl">
             Yuk, Ngobrol Sama Admin
         </h1>
-        <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-taupe">
+        <p class="mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-taupe sm:mt-3 sm:text-sm">
             Mau tanya menu, hitung porsi, atau langsung pesan? Admin kami siap bantu.
         </p>
     </section>
@@ -125,7 +125,7 @@
 
             {{-- Kolom Kanan: Form Notebook "Tulis pesananmu" --}}
             <div class="lg:col-span-6">
-                <div data-motion-card class="notebook-paper p-6 sm:p-8">
+                <div data-motion-card class="notebook-paper p-5 sm:p-8">
                     <h2 class="font-serif text-2xl font-medium text-ink">Tulis pesananmu</h2>
                     <p class="mt-1 text-xs text-taupe">
                         Setelah klik kirim, WhatsApp terbuka dengan pesan sudah terisi.

@@ -92,7 +92,7 @@
         </div>
     </div>
 
-    <div class="relative z-10 border-t border-white/10 py-4 text-center text-xs text-ivory/75">
+    <div class="relative z-10 border-t border-white/10 pt-4 pb-16 text-center text-xs text-ivory/75 sm:pb-4">
         Dibuat dengan cinta oleh Aku Masakin ✦
     </div>
 </footer>

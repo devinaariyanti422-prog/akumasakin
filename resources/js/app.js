@@ -265,6 +265,34 @@ document.addEventListener('DOMContentLoaded', () => {
     initGsapWordReveals();
     initMotionCards();
 
+    // Hamburger menu toggle untuk mobile
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-nav-menu');
+    const iconOpen   = document.getElementById('hamburger-icon-open');
+    const iconClose  = document.getElementById('hamburger-icon-close');
+
+    if (menuToggle && mobileMenu) {
+        const setMenuOpen = (isOpen) => {
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+            if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+        };
+
+        menuToggle.addEventListener('click', () => {
+            const willOpen = mobileMenu.classList.contains('hidden');
+            setMenuOpen(willOpen);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        });
+    }
+
     // Quantity +/- stepper pada halaman Menu
     document.querySelectorAll('[data-qty-minus]').forEach((btn) => {
         btn.addEventListener('click', () => {

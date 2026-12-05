@@ -71,7 +71,7 @@
                                 @endforeach
                             </div>
                         @else
-                            <div class="relative z-10 grid grid-cols-2 gap-3">
+                            <div class="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 @foreach ($item['photos'] as $photo)
                                     <div class="aspect-[5/4] overflow-hidden rounded border-4 border-white bg-white shadow-md">
                                         <img data-motion-img
@@ -137,21 +137,21 @@
             <span class="pointer-events-none absolute top-5 left-6 text-sm text-ivory/75">✦</span>
             <span class="pointer-events-none absolute right-6 bottom-5 text-sm text-ivory/75">✦</span>
 
-            <div class="mx-auto grid max-w-2xl grid-cols-3 gap-4">
+            <div class="mx-auto grid max-w-2xl grid-cols-3 gap-2 sm:gap-4">
                 @foreach ($stats as $stat)
                     <div>
-                        <p class="font-serif text-4xl font-normal text-gold-light sm:text-5xl">
+                        <p class="font-serif text-3xl font-normal text-gold-light sm:text-5xl">
                             {{ $stat['number'] }}
                         </p>
-                        <p class="mt-1.5 text-xs font-medium text-ivory/90">
+                        <p class="mt-1 text-[11px] font-medium text-ivory/90 sm:mt-1.5 sm:text-xs">
                             {{ $stat['label'] }}
                         </p>
                     </div>
                 @endforeach
             </div>
 
-            <div class="mt-8">
-                <a href="{{ route('contact') }}" data-motion-btn class="btn-cream">
+            <div class="mt-7 sm:mt-8">
+                <a href="{{ route('contact') }}" data-motion-btn class="btn-cream px-5 py-3 text-[10px] sm:px-7 sm:py-3.5 sm:text-[11px]">
                     MAU PESAN UNTUK ACARAMU? TANYA ADMIN →
                 </a>
             </div>

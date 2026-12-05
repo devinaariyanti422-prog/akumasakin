@@ -128,9 +128,9 @@
                         <input id="cart_notes" type="text" name="notes" placeholder="Contoh: Bakpao rasa coklat & ayam, kirim ke Gresik Kota Mas" class="editorial-field">
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                        <a href="{{ route('menu') }}" class="btn-estate-outline">← TAMBAH MENU LAIN</a>
-                        <button type="submit" data-motion-btn class="btn-estate py-3.5">
+                    <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                        <a href="{{ route('menu') }}" class="btn-estate-outline w-full sm:w-auto">← TAMBAH MENU LAIN</a>
+                        <button type="submit" data-motion-btn class="btn-estate w-full py-3.5 sm:w-auto">
                             PESAN LEWAT WHATSAPP →
                         </button>
                     </div>

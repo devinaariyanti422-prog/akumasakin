@@ -13,29 +13,29 @@
     @endphp
 
     {{-- ================= HEADER BANNER FOREST GREEN (PERSIS PDF) ================= --}}
-    <section class="relative overflow-hidden bg-emerald pt-12 pb-16 text-center text-ivory sm:pt-16 sm:pb-20">
+    <section class="relative overflow-hidden bg-emerald pt-10 pb-14 text-center text-ivory sm:pt-16 sm:pb-20">
         {{-- Siluet Garpu Kiri & Sendok Kanan --}}
-        <svg class="pointer-events-none absolute -top-2 -left-2 h-44 w-20 rotate-12 text-white/[0.08]" viewBox="0 0 64 160" fill="currentColor" aria-hidden="true">
+        <svg class="pointer-events-none absolute -top-2 -left-2 h-28 w-14 rotate-12 text-white/[0.08] sm:h-44 sm:w-20" viewBox="0 0 64 160" fill="currentColor" aria-hidden="true">
             <path d="M16 4c-2 0-3 1.5-3 3.5V36c0 3-2 3-2 0V7.5C11 5.5 10 4 8 4S5 5.5 5 7.5V40c0 8 5 14 11 16v92c0 4 3 7 7 7s7-3 7-7V56c6-2 11-8 11-16V7.5c0-2-1-3.5-3-3.5s-3 1.5-3 3.5V36c0 3-2 3-2 0V7.5C33 5.5 32 4 30 4s-3 1.5-3 3.5V36c0 3-2 3-2 0V7.5C25 5.5 24 4 22 4s-3 1.5-3 3.5V36c0 3-2 3-2 0V7.5C17 5.5 18 4 16 4z"/>
         </svg>
-        <svg class="pointer-events-none absolute top-2 -right-2 h-44 w-20 -rotate-12 text-white/[0.08]" viewBox="0 0 64 160" fill="currentColor" aria-hidden="true">
+        <svg class="pointer-events-none absolute top-2 -right-2 h-28 w-14 -rotate-12 text-white/[0.08] sm:h-44 sm:w-20" viewBox="0 0 64 160" fill="currentColor" aria-hidden="true">
             <path d="M32 6C19 6 10 18 10 34c0 13 6 23 15 26v88c0 4 3 7 7 7s7-3 7-7V60c9-3 15-13 15-26 0-16-9-28-22-28z"/>
         </svg>
 
-        <span class="pointer-events-none absolute top-7 left-[20%] text-sm text-ivory/80">✦</span>
-        <span class="pointer-events-none absolute right-[22%] bottom-10 text-sm text-ivory/80">✦</span>
+        <span class="pointer-events-none absolute top-7 left-[12%] hidden text-sm text-ivory/80 sm:inline sm:left-[20%]">✦</span>
+        <span class="pointer-events-none absolute right-[12%] bottom-10 hidden text-sm text-ivory/80 sm:inline sm:right-[22%]">✦</span>
 
         <div class="relative z-10 mx-auto max-w-4xl px-5">
-            <h1 data-split-words data-hero-reveal class="font-serif text-4xl font-medium text-ivory sm:text-5xl">
+            <h1 data-split-words data-hero-reveal class="font-serif text-3xl font-medium text-ivory sm:text-5xl">
                 Semua Menu Aku Masakin
             </h1>
-            <p class="mt-3 text-sm text-ivory/80">
+            <p class="mt-2.5 text-xs text-ivory/80 sm:mt-3 sm:text-sm">
                 {{ $totalCount }} menu, tinggal pilih. Tambah ke keranjang, lalu tanya admin.
             </p>
         </div>
 
         {{-- Wave bawah menuju ivory cream --}}
-        <svg class="pointer-events-none absolute bottom-0 left-0 h-9 w-full text-ivory" viewBox="0 0 1440 50" fill="currentColor" preserveAspectRatio="none">
+        <svg class="pointer-events-none absolute bottom-0 left-0 h-8 w-full text-ivory sm:h-9" viewBox="0 0 1440 50" fill="currentColor" preserveAspectRatio="none">
             <path d="M0,34 C340,0 740,56 1120,20 C1280,6 1380,14 1440,24 L1440,50 L0,50 Z"></path>
         </svg>
     </section>
@@ -44,11 +44,11 @@
     <section class="mx-auto max-w-6xl px-5 pt-6 pb-4">
         <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             {{-- Tombol Kategori --}}
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-1.5 sm:gap-2">
                 @foreach ($tabs as $key => $label)
                     @php $isActive = $activeCategory === $key; @endphp
                     <a href="{{ route('menu', array_filter(['category' => $key === 'semua' ? null : $key, 'q' => $search])) }}"
-                       class="rounded-[2px] border px-4 py-2 text-[10.5px] font-semibold tracking-[0.14em] uppercase transition {{ $isActive ? 'border-emerald bg-emerald text-ivory' : 'border-[#D7CEBE] bg-ivory text-ink hover:border-emerald hover:bg-white' }}">
+                       class="rounded-[2px] border px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition sm:px-4 sm:py-2 sm:text-[10.5px] sm:tracking-[0.14em] {{ $isActive ? 'border-emerald bg-emerald text-ivory' : 'border-[#D7CEBE] bg-ivory text-ink hover:border-emerald hover:bg-white' }}">
                         {{ $label }}
                     </a>
                 @endforeach
