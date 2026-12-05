@@ -1,0 +1,234 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ===== OLD MONEY PALETTE (EXACT MATCH TO USER PDF) ===== */
+@theme {
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ivory: #F8F2E7;
+    --color-linen: #EFE7D8;
+    --color-parchment: #FCF9F4;
+    --color-sand: #DDD0BA;
+    --color-sage: #CDD3C8;
+    --color-emerald: #1E3A2B;
+    --color-emerald-deep: #152B1F;
+    --color-gold: #A6895B;
+    --color-gold-light: #C6AE82;
+    --color-ink: #1F2B23;
+    --color-taupe: #665E52;
+    --color-burgundy: #8E242C;
+    --color-hairline: #E2D8C7;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+        font-family: var(--font-serif);
+    }
+}
+
+/* ===== LENIS SMOOTH SCROLL ===== */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* ===== GSAP WORD-BY-WORD REVEAL ===== */
+.word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+.word-inner {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* ===== MARQUEE MENU RIBBON ===== */
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 115s linear infinite;
+}
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.spin-slow {
+    animation: slowSpin 28s linear infinite;
+}
+
+/* ===== PDF EXACT COMPONENTS ===== */
+@layer components {
+    .atelier-card {
+        background-color: #FFFFFF;
+        border: 1px solid var(--color-hairline);
+        border-radius: 4px;
+        box-shadow: 0 8px 24px -12px rgba(30, 58, 43, 0.12);
+        transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .atelier-card:hover {
+        border-color: var(--color-gold);
+        box-shadow: 0 18px 38px -16px rgba(30, 58, 43, 0.18);
+    }
+
+    /* Notebook ruled horizontal lines (Kenapa Harus Aku Masakin, Tulis Pesananmu, Quote cards) */
+    .notebook-paper {
+        background-color: #FFFFFF;
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent 27px,
+            rgba(205, 194, 174, 0.38) 27px,
+            rgba(205, 194, 174, 0.38) 28px
+        );
+        border: 1px solid var(--color-hairline);
+        border-radius: 6px;
+        box-shadow: 0 8px 24px -12px rgba(30, 58, 43, 0.12);
+    }
+
+    /* Primary Forest Green rectangular button */
+    .btn-estate {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.72rem 1.5rem;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #F8F2E7;
+        background-color: var(--color-emerald);
+        border: 1px solid var(--color-emerald);
+        border-radius: 2px;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        cursor: pointer;
+    }
+    .btn-estate:hover {
+        background-color: var(--color-emerald-deep);
+        border-color: var(--color-gold);
+        color: #FFFFFF;
+    }
+
+    /* Outlined quiet luxury button */
+    .btn-estate-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.72rem 1.5rem;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-emerald);
+        background-color: transparent;
+        border: 1px solid #B9B2A3;
+        border-radius: 2px;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        cursor: pointer;
+    }
+    .btn-estate-outline:hover {
+        background-color: var(--color-emerald);
+        border-color: var(--color-emerald);
+        color: #F8F2E7;
+    }
+
+    /* Cream CTA button inside dark green banners */
+    .btn-cream {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.78rem 1.75rem;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-emerald);
+        background-color: var(--color-ivory);
+        border: 1px solid var(--color-ivory);
+        border-radius: 2px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        cursor: pointer;
+    }
+    .btn-cream:hover {
+        background-color: #FFFFFF;
+        color: var(--color-emerald-deep);
+    }
+
+    /* Form field */
+    .editorial-field {
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        font-size: 0.85rem;
+        color: var(--color-ink);
+        background-color: #FFFFFF;
+        border: 1px solid #D7CEBE;
+        border-radius: 3px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .editorial-field:focus {
+        outline: none;
+        border-color: var(--color-emerald);
+        box-shadow: 0 0 0 3px rgba(30, 58, 43, 0.08);
+    }
+    .editorial-field::placeholder {
+        color: #A69F93;
+    }
+
+    /* Ornamental diamond divider: ─── ◆ ─── */
+    .ornament-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+        content: '';
+        height: 1px;
+        width: 2.75rem;
+        background-color: rgba(166, 137, 91, 0.45);
+    }
+}
