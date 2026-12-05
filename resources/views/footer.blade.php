@@ -1,6 +1,6 @@
 @php
     $waNumber  = config('akumasakin.wa', '6281228643644');
-    $igHandle  = config('akumasakin.instagram', '@akumasakin');
+    $igHandle  = config('akumasakin.instagram', '@akumasakin_byina');
     $openHours = config('akumasakin.hours', [
         'Senin – Jumat' => '09.00 – 20.00',
         'Sabtu'         => '09.00 – 17.00',
@@ -60,7 +60,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ config('akumasakin.instagram_url', 'https://instagram.com/akumasakin') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition hover:text-gold-light">
+                    <a href="{{ config('akumasakin.instagram_url', 'https://www.instagram.com/akumasakin_byina?knvt=dWxxN3lhczl2dXM0') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition hover:text-gold-light">
                         <svg class="h-4 w-4 shrink-0 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <rect x="3" y="3" width="18" height="18" rx="5"></rect>
                             <circle cx="12" cy="12" r="4"></circle>

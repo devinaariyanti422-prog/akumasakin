@@ -51,7 +51,7 @@
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs font-bold text-ink">Instagram</p>
-                            <a href="{{ config('akumasakin.instagram_url', 'https://instagram.com/akumasakin') }}"
+                            <a href="{{ config('akumasakin.instagram_url', 'https://www.instagram.com/akumasakin_byina?knvt=dWxxN3lhczl2dXM0') }}"
                                target="_blank"
                                rel="noopener"
                                class="block truncate text-xs font-medium text-gold hover:underline">
